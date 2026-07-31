@@ -1,0 +1,12 @@
+<div class="container">
+  <div class="card auth-card">
+    <h2>Create your account</h2>
+    <p class="subtitle">Anonymous by default — your name is never shown publicly</p>
+    <input type="text" placeholder="Name" [(ngModel)]="name" name="name" />
+    <input type="email" placeholder="Email" [(ngModel)]="email" name="email" />
+    <input type="password" placeholder="Password" [(ngModel)]="password" name="password" />
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <button class="btn-primary full" (click)="submit()">Create Account</button>
+    <p class="switch">Already have an account? <a routerLink="/login">Login</a></p>
+  </div>
+</div>

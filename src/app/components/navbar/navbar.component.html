@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="brand" routerLink="/chat">MindPulse</div>
+  <div class="links" *ngIf="auth.isLoggedIn()">
+    <a routerLink="/chat" routerLinkActive="active">Chat</a>
+    <a routerLink="/journal" routerLinkActive="active">Journal</a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <button class="btn-secondary" (click)="logout()">Logout</button>
+  </div>
+  <div class="links" *ngIf="!auth.isLoggedIn()">
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+    <a routerLink="/register" routerLinkActive="active">Register</a>
+  </div>
+</nav>

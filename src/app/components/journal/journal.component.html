@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="card">
+    <h2>New journal entry</h2>
+    <textarea rows="5" placeholder="Write freely about your day..." [(ngModel)]="content"></textarea>
+    <div class="mood-row">
+      <label>Mood:</label>
+      <select [(ngModel)]="mood">
+        <option [value]="1">😞 Very Low</option>
+        <option [value]="2">🙁 Low</option>
+        <option [value]="3">😐 Neutral</option>
+        <option [value]="4">🙂 Good</option>
+        <option [value]="5">😄 Great</option>
+      </select>
+      <button class="btn-primary" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Analyzing...' : 'Save Entry' }}
+      </button>
+    </div>
+  </div>
+
+  <h3 class="section-title">Past entries</h3>
+  <div class="entry card" *ngFor="let e of entries">
+    <div class="entry-head">
+      <span class="badge" [ngClass]="e.distressLevel">{{ e.distressLevel }}</span>
+      <span class="date">{{ e.createdAt | date:'medium' }}</span>
+      <button class="btn-danger small" (click)="remove(e.id)">Delete</button>
+    </div>
+    <p>{{ e.content }}</p>
+    <p class="explain" *ngIf="e.explanation">💡 {{ e.explanation }}</p>
+  </div>
+</div>

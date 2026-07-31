@@ -1,0 +1,12 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--dark);
+  color: white;
+}
+.brand { font-weight: 700; font-size: 20px; cursor: pointer; color: var(--accent); }
+.links { display: flex; align-items: center; gap: 20px; }
+.links a { color: #cfe9e6; text-decoration: none; font-weight: 500; }
+.links a.active { color: var(--accent); }

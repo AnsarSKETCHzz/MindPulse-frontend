@@ -1,0 +1,32 @@
+<div class="container" *ngIf="summary">
+  <div class="dash-header">
+    <h2>Your wellbeing overview</h2>
+    <button class="btn-primary" (click)="download()">Download Report</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="card stat">
+      <span class="stat-num">{{ summary.avgScore }}</span>
+      <span class="stat-label">Avg Distress Score</span>
+    </div>
+    <div class="card stat">
+      <span class="stat-num">{{ summary.journalCount }}</span>
+      <span class="stat-label">Journal Entries</span>
+    </div>
+    <div class="card stat">
+      <span class="stat-num">{{ summary.chatCount }}</span>
+      <span class="stat-label">Chat Check-ins</span>
+    </div>
+    <div class="card stat">
+      <span class="stat-num">{{ summary.highRiskCount }}</span>
+      <span class="stat-label">High-Risk Flags</span>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Trend over time</h3>
+    <div class="chart">
+      <div class="bar" *ngFor="let t of summary.trend" [style.height]="barHeight(t.score)" [title]="t.level"></div>
+    </div>
+  </div>
+</div>

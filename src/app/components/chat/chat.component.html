@@ -1,0 +1,24 @@
+<div class="container chat-wrap">
+  <div class="chat-header">
+    <h2>Check in with MindPulse</h2>
+    <span class="badge" [ngClass]="currentLevel">{{ currentLevel }}</span>
+  </div>
+
+  <div class="chat-box card">
+    <div class="bubble" *ngFor="let m of messages" [ngClass]="m.role">
+      {{ m.content }}
+    </div>
+    <div class="bubble assistant typing" *ngIf="loading">MindPulse is typing…</div>
+  </div>
+
+  <div class="chat-input">
+    <input
+      type="text"
+      placeholder="Type how you're feeling..."
+      [(ngModel)]="draft"
+      (keyup.enter)="send()"
+    />
+    <button class="btn-primary" (click)="send()">Send</button>
+  </div>
+  <p class="disclaimer">MindPulse is an AI companion, not a licensed therapist.</p>
+</div>
